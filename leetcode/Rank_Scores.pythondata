@@ -1,0 +1,16 @@
+import pandas as pd
+
+def order_scores(scores: pd.DataFrame) -> pd.DataFrame:
+    scores.sort_values(by="score",ascending=False,inplace=True)
+    rank=[]
+    ss=[]
+    i=1
+    for s in scores['score']:
+        if s in ss:
+            rank.append(i-1)
+        else:
+            ss.append(s)
+            rank.append(i)
+            i=i+1
+    scores['rank']=rank
+    return scores[['score','rank']]
