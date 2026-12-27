@@ -1,0 +1,11 @@
+import pandas as pd
+
+def department_highest_salary(employee: pd.DataFrame, department: pd.DataFrame) -> pd.DataFrame:
+    x=employee[employee['salary']==employee.groupby('departmentId')['salary'].transform('max')][['departmentId','name','salary']]
+    merged=pd.merge( x,department, left_on='departmentId', right_on='id', how='inner',suffixes=('_employee','_department'))
+    merged=merged.rename(columns={
+        "name_department":"Department",
+        "name_employee":"Employee",
+        "salary":"Salary"
+    })
+    return merged[['Department','Employee','Salary']]
