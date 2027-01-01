@@ -1,0 +1,10 @@
+import pandas as pd
+
+def daily_leads_and_partners(daily_sales: pd.DataFrame) -> pd.DataFrame:
+    daily_sales.drop_duplicates()
+    x=pd.pivot_table(daily_sales, index=["date_id",'make_name'],values=['lead_id','partner_id'],aggfunc={
+        'lead_id':'nunique',
+        'partner_id':'nunique'
+    }).reset_index()
+
+    return x.rename(columns={"lead_id":"unique_leads","partner_id":"unique_partners"})
