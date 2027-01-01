@@ -1,0 +1,7 @@
+import pandas as pd
+
+def second_highest_salary(employee: pd.DataFrame) -> pd.DataFrame:
+    x=employee[['salary']].drop_duplicates().sort_values(by="salary", ascending=False)
+    if len(x) < 2:
+        return pd.DataFrame({'SecondHighestSalary': [None]})
+    return x.iloc[1:2].rename(columns={'salary':'SecondHighestSalary'})
